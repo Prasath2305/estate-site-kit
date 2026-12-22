@@ -1,0 +1,17 @@
+# A scooter on its stand, the kind parked inside every gate. Nose towards -Y, origin under the middle.
+# Profiles are drawn side on, length then height, and stood up like the car's.
+_cowl = extrude2d([(0.1,1.15),(2.9,1.35),(3.05,1.85),(2.7,2.45),(0.4,2.5),(-0.15,1.85)], -0.62, 0.62)
+_apron = extrude2d([(-1.25,1.0),(-1.0,1.05),(-1.45,3.25),(-1.85,3.35),(-2.05,2.5),(-1.75,1.2)], -0.72, 0.72)
+_fender = extrude2d([(-2.75,1.35),(-1.45,1.35),(-1.55,1.75),(-2.55,1.75)], -0.3, 0.3)
+body = union([_cowl, _apron, _fender]) | rot(90,0,90) | @car
+floor = box(1.05, 1.5, 0.22, at=(0,-0.45,1.08)) | @rubber
+seat = box(1.0, 2.3, 0.32, at=(0,1.55,2.62)) | bevel(vertical, 0.3, segs=2) | @hair
+fork = tube([(0,-1.75,3.2),(0,-1.95,2.0),(0,-2.15,0.82)], r=0.09) | @metal
+bar = union([box(2.1, 0.2, 0.18, at=(0,-1.8,3.72)), cyl(0.12, 0.5, segs=8, at=(0,-1.78,3.45))]) | @metal
+grips = box(0.42, 0.24, 0.22, at=[(-1.05,-1.8,3.72),(1.05,-1.8,3.72)]) | @rubber
+mirrors = box(0.3, 0.06, 0.2, at=[(-0.8,-1.72,4.15),(0.8,-1.72,4.15)]) | @glass
+stems = union([tube([(-0.7,-1.78,3.8),(-0.8,-1.74,4.06)], r=0.03), tube([(0.7,-1.78,3.8),(0.8,-1.74,4.06)], r=0.03)]) | @metal
+headlamp = box(0.6, 0.16, 0.34, at=(0,-2.0,3.55)) | @lamp
+tail = box(0.7, 0.12, 0.2, at=(0,3.05,2.05)) | @red
+wheels = cyl(0.78, 0.36, segs=18, axis=x, at=[(0,-2.15,0.78),(0,2.05,0.78)]) | @rubber
+hubs = cyl(0.4, 0.4, segs=10, axis=x, at=[(0,-2.15,0.78),(0,2.05,0.78)]) | @metal

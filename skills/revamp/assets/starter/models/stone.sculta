@@ -1,0 +1,3 @@
+# Numbered boundary stone: white, with a red oxide top.
+post = box(0.62, 0.62, 1.7, at=(0,0,0.85)) | bevel(vertical, 0.06) | @plaster
+top = box(0.64, 0.64, 0.5, at=(0,0,1.9)) | bevel(vertical, 0.06) | @red

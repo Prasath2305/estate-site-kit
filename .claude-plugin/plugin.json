@@ -1,0 +1,6 @@
+{
+  "name": "estate",
+  "version": "1.0.0",
+  "description": "Rebuild a real estate company's website from its address, with its layouts in 3D, and deploy it.",
+  "author": { "name": "Estate site team" }
+}

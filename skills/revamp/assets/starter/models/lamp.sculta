@@ -1,0 +1,6 @@
+# Street light. The arm reaches over +X.
+base = cyl(0.55, 1, segs=12, at=(0,0,0.5)) | @stone
+pole = cone(0.28, 0.17, 20) | align_z0(0.8) | @metal
+arm = tube([(0,0,20.4),(0.25,0,21.3),(1.0,0,22.0),(2.4,0,22.4),(4.6,0,22.6)], r=0.13) | @metal
+head = box(2.6, 0.8, 0.28, at=(5.6,0,22.62)) | bevel(vertical, 0.2, segs=2) | @metal
+bulb = box(2.0, 0.55, 0.1, at=(5.7,0,22.44)) | @lamp

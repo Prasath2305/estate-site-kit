@@ -1,0 +1,27 @@
+# A family out on the street in the evening: mother, father and a small girl between them.
+# Feet. Origin is the girl's place on the ground, and they face -Y. Kept plain, like figures in an architect's model.
+
+# mother, in a saree: one long drape, with the pallu over the left shoulder
+m_skirt = revolve([(0,0.12),(0.72,0.12),(0.66,0.9),(0.55,2.0),(0.56,2.9),(0.44,3.35),(0,3.35)], segs=20) | move(-1.75,0,0) | @saree
+m_top = revolve([(0,3.2),(0.44,3.25),(0.46,3.7),(0.54,4.1),(0.42,4.42),(0.17,4.55),(0,4.55)], segs=20) | move(-1.75,0,0) | @saree
+m_pallu = tube([(-2.15,-0.3,3.3),(-1.95,-0.42,3.9),(-1.45,-0.2,4.45),(-1.35,0.3,4.2),(-1.4,0.46,3.2),(-1.42,0.5,2.2)], r=0.17) | @brass
+m_neck = cyl(0.15, 0.5, segs=10, at=(-1.75,0,4.65)) | @skin
+m_head = sphere(0.33, segs=18) | move(-1.75,-0.03,5.05) | @skin
+m_hair = union([sphere(0.36, segs=18) | move(-1.75,0.07,5.12), sphere(0.2, segs=12) | move(-1.75,0.42,4.92)]) | @hair
+m_arms = union([tube([(-2.22,0,4.2),(-2.42,-0.05,3.4),(-2.3,-0.25,2.7)], r=0.11), tube([(-1.28,0,4.2),(-1.06,-0.06,3.4),(-0.62,-0.1,2.72)], r=0.11)]) | @skin
+
+# father
+f_legs = union([tube([(1.5,0,0.15),(1.52,0,1.5),(1.6,0,2.9)], r=0.23), tube([(2.1,0.1,0.15),(2.05,0.04,1.5),(1.95,0,2.9)], r=0.23)]) | @trouser
+f_shoes = union([box(0.34, 0.86, 0.22, at=(1.5,-0.16,0.11)), box(0.34, 0.86, 0.22, at=(2.1,-0.06,0.11))]) | @hair
+f_shirt = revolve([(0,2.55),(0.52,2.6),(0.5,3.3),(0.62,4.35),(0.48,4.72),(0.18,4.86),(0,4.86)], segs=20) | move(1.78,0,0) | @shirt
+f_neck = cyl(0.17, 0.5, segs=10, at=(1.78,0,4.95)) | @skin
+f_head = sphere(0.35, segs=18) | move(1.78,-0.03,5.4) | @skin
+f_hair = sphere(0.37, segs=18) | move(1.78,0.08,5.49) | @hair
+f_arms = union([tube([(2.34,0,4.45),(2.56,0,3.6),(2.5,-0.2,2.8)], r=0.13), tube([(1.22,0,4.45),(0.98,-0.04,3.6),(0.6,-0.1,2.78)], r=0.13)]) | @skin
+
+# the girl, holding both their hands
+g_legs = union([cyl(0.1, 1.2, segs=8, at=(-0.14,0,0.6)), cyl(0.1, 1.2, segs=8, at=(0.14,0.06,0.6))]) | @skin
+g_frock = revolve([(0,1.0),(0.52,1.0),(0.36,1.7),(0.27,2.1),(0.32,2.55),(0.1,2.72),(0,2.72)], segs=18) | @red
+g_head = sphere(0.28, segs=16) | move(0,-0.02,3.04) | @skin
+g_hair = union([sphere(0.3, segs=16) | move(0,0.06,3.1), sphere(0.12, segs=10) | move(-0.27,0.12,2.92), sphere(0.12, segs=10) | move(0.27,0.12,2.92)]) | @hair
+g_arms = union([tube([(-0.26,0,2.5),(-0.46,-0.05,2.6),(-0.62,-0.1,2.72)], r=0.075), tube([(0.26,0,2.5),(0.44,-0.05,2.6),(0.6,-0.1,2.78)], r=0.075)]) | @skin

@@ -1,0 +1,57 @@
+# Villa A. Feet, front faces -Y. Origin is the middle of the plot's front edge.
+# Storeys are separate parts so the site can raise them one at a time.
+
+a0_plinth = box(20.6, 20.6, 1.5, at=(0,16,0.75)) | bevel(sharp, 0.12) | @stone
+a0_steps = union([box(6, 1.4, 0.5, at=(4.5,5.2,0.25)), box(6, 1.4, 1.0, at=(4.5,6.0,0.5))]) | bevel(sharp, 0.06) | @stone
+
+# ground floor: set back under the upper storey, car porch on the left
+_g = box(19.6, 13.6, 10, at=(0,19.2,6.5))
+  | cut(box(3.6, 1.2, 7.4, at=(4.6,12.4,5.2)))
+  | cut(box(6.2, 1.2, 5.0, at=(-4.2,12.4,6.6)))
+  | cut(box(1.2, 4, 4.4, at=(9.8,18,7)))
+  | cut(box(1.2, 4, 4.4, at=(-9.8,21,7)))
+  | cut(box(5, 1.2, 4.4, at=(0,26,7)))
+a1_walls = _g | bevel(sharp, 0.12) | @plaster
+a1_column = box(1.3, 1.3, 10, at=(-9.1,7,6.5)) | bevel(sharp, 0.12) | @plaster
+a1_fin = box(0.9, 6.4, 10, at=(9.35,9.4,6.5)) | bevel(sharp, 0.06) | @timber
+a1_door = union([box(3.5, 0.3, 7.3, at=(4.6,12.75,5.2))]) | @timber
+a1_glass = union([box(6.0, 0.2, 4.8, at=(-4.2,12.85,6.6)), box(0.2, 3.8, 4.2, at=(9.4,18,7)), box(0.2, 3.8, 4.2, at=(-9.4,21,7)), box(4.8, 0.2, 4.2, at=(0,25.6,7))]) | @glass
+a1_frames = union([box(0.22, 0.34, 5.0, at=(-4.2,12.7,6.6)), box(6.2, 0.34, 0.22, at=(-4.2,12.7,7.9)), box(0.34, 0.2, 4.4, at=(9.55,18,7)), box(0.34, 0.2, 4.4, at=(-9.55,21,7)), box(0.14, 0.4, 2.4, at=(3.3,12.5,5.4))]) | @metal
+a1_shades = union([box(2.2, 5.4, 0.35, at=(10.6,18,9.5)), box(2.2, 5.4, 0.35, at=(-10.6,21,9.5)), box(6.4, 2.2, 0.35, at=(0,26.8,9.5))]) | bevel(sharp, 0.06) | @plaster
+
+# first floor: timber box on the left, white frame on the right
+a2_slab = box(20.8, 21.4, 0.9, at=(0,15.6,11.95)) | bevel(sharp, 0.12) | @plaster
+_u = box(20, 14.4, 10, at=(0,18.8,17.4))
+  | cut(box(4.2, 1.2, 7.4, at=(-5,11.8,16.2)))
+  | cut(box(5.4, 1.2, 7.4, at=(4.6,11.8,16.2)))
+  | cut(box(1.2, 4, 5, at=(10,20,18)))
+  | cut(box(1.2, 4, 5, at=(-10,22,18)))
+  | cut(box(5, 1.2, 4.4, at=(0,26,18)))
+a2_walls = _u | bevel(sharp, 0.12) | @plaster
+_boxl = box(10.6, 7.2, 10.6, at=(-5.1,8.2,17.5)) | cut(box(8.8, 14, 8.6, at=(-5.1,8,17.2)))
+a2_timber = _boxl | bevel(sharp, 0.12) | @timber
+a2_boards = union([box(10.9, 7.3, 0.1, at=(-5.1,8.2,12.9+i*0.92)) | cut(box(8.8, 14, 8.6, at=(-5.1,8,17.2))) for i in range(11)]) | @timber_dark
+_boxr = box(10.2, 7.0, 10.6, at=(5.3,8.3,17.5)) | cut(box(8.6, 14, 8.8, at=(5.0,8,17.3)))
+a2_frame = _boxr | bevel(sharp, 0.12) | @plaster
+a2_louvres = union([box(0.28, 0.8, 8.8, at=(6.9+i*0.62,5.4,17.3)) for i in range(4)]) | @timber
+a2_panes = union([box(8.6, 0.12, 3.3, at=(-5.1,5.1,14.6)), box(5.6, 0.12, 3.3, at=(3.5,5.3,14.6))]) | @pane
+a2_rails = union([box(8.8, 0.24, 0.16, at=(-5.1,5.1,16.3)), box(5.8, 0.24, 0.16, at=(3.5,5.3,16.3))]) | @metal
+a2_glass = union([box(4.0, 0.2, 7.2, at=(-5,12.2,16.2)), box(5.2, 0.2, 7.2, at=(4.6,12.2,16.2)), box(0.2, 3.8, 4.8, at=(9.6,20,18)), box(0.2, 3.8, 4.8, at=(-9.6,22,18)), box(4.8, 0.2, 4.2, at=(0,25.6,18))]) | @glass
+a2_mullions = union([box(0.2, 0.34, 7.4, at=(-5,12.05,16.2)), box(0.2, 0.34, 7.4, at=(4.6,12.05,16.2)), box(0.34, 0.2, 5, at=(9.75,20,18)), box(0.34, 0.2, 5, at=(-9.75,22,18))]) | @metal
+a2_shades = union([box(2.2, 5.4, 0.35, at=(10.9,20,20.9)), box(2.2, 5.4, 0.35, at=(-10.9,22,20.9))]) | bevel(sharp, 0.06) | @plaster
+
+# terrace: parapet, rail, stair head and the black water tank every roof here has
+a3_slab = box(20.9, 21.6, 0.8, at=(0,15.6,22.9)) | bevel(sharp, 0.12) | @plaster
+a3_parapet = box(20.4, 21.2, 2.6, at=(0,15.6,24.5)) | cut(box(19.2, 20, 4, at=(0,15.6,25.2))) | bevel(sharp, 0.12) | @plaster
+a3_coping = box(20.8, 21.6, 0.25, at=(0,15.6,25.9)) | cut(box(19.0, 19.8, 2, at=(0,15.6,25.9))) | bevel(sharp, 0.05) | @metal
+a3_head = box(7.4, 7, 8, at=(5.4,21.4,27)) | cut(box(2.8, 1, 6.6, at=(4.6,18.1,26.4))) | bevel(sharp, 0.12) | @accent
+a3_headroof = box(8.4, 8, 0.6, at=(5.4,21.2,31.2)) | bevel(sharp, 0.06) | @plaster
+a3_door = box(2.7, 0.2, 6.5, at=(4.6,18.4,26.4)) | @timber
+a3_tank = revolve([(0,0),(1.9,0),(1.9,0.5),(1.8,0.6),(1.9,0.7),(1.9,1.6),(1.8,1.7),(1.9,1.8),(1.9,2.8),(1.2,3.5),(0.6,3.6),(0.6,3.9),(0,3.9)], segs=20) | move(6.6,22.2,31.5) | @tank
+
+# rain pipes down the back corners, from a spout through the parapet to the ground
+a3_pipes = union([cyl(0.19, 24.6, segs=8, at=[(-10.5,25.7,12.50),(10.5,25.7,12.50)]), box(0.7, 0.34, 0.3, at=[(-10.25,25.7,24.5),(10.25,25.7,24.5)]), box(0.5, 0.7, 0.3, at=[(-10.5,25.5,0.35),(10.5,25.5,0.35)])]) | @stone
+
+# a sill under every window that isn't a door
+a1_sills = union([box(6.6, 0.8, 0.22, at=(-4.2,12.45,4.1)), box(0.8, 4.4, 0.22, at=(9.8,18.0,4.8)), box(0.8, 4.4, 0.22, at=(-9.8,21.0,4.8)), box(5.4, 0.8, 0.22, at=(0.0,26.0,4.8))]) | bevel(sharp, 0.05) | @plaster
+a2_sills = union([box(0.8, 4.4, 0.22, at=(10.0,20.0,15.5)), box(0.8, 4.4, 0.22, at=(-10.0,22.0,15.5)), box(5.4, 0.8, 0.22, at=(0.0,26.0,15.8))]) | bevel(sharp, 0.05) | @plaster

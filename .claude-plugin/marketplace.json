@@ -1,0 +1,12 @@
+{
+  "name": "estate-site-kit",
+  "description": "Rebuilds real estate websites from their current address",
+  "owner": { "name": "Estate site team" },
+  "plugins": [
+    {
+      "name": "estate",
+      "source": "./",
+      "description": "Rebuild a real estate company's website from its address, with its layouts in 3D, and deploy it."
+    }
+  ]
+}

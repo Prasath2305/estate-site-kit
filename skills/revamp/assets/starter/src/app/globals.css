@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #191c45;
+  --color-night: #12153a;
+  --color-mist: #f4f5f8;
+  --color-paper: #ffffff;
+  --color-brass: #b3925a;
+  --color-brass-deep: #86682f;
+  --color-brass-soft: #d9c299;
+  --color-red: #b4232c;
+  --color-slate: #5f6380;
+  --color-haze: #b7bbd0;
+  --color-line: #dcdfe8;
+
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-display: var(--font-marcellus), Georgia, serif;
+
+  --ease-out-strong: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --text-d1: clamp(2.6rem, 6.1vw, 6.75rem);
+  --text-d2: clamp(2.05rem, 3.9vw, 4.25rem);
+  --text-d3: clamp(1.5rem, 2.1vw, 2.2rem);
+  --text-lead: clamp(1.08rem, 1.22vw, 1.3rem);
+}
+
+:root {
+  --gutter: max(clamp(1.5rem, 5.5vw, 6.5rem), calc((100vw - 1640px) / 2));
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  scrollbar-gutter: stable;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped,
+html.held {
+  overflow: hidden;
+}
+[data-strolling] body > header { visibility: hidden; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.03rem;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+strong { font-weight: 500; }
+
+::selection {
+  background: var(--color-brass-soft);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 4px;
+}
+
+button,
+[role="button"],
+summary,
+select {
+  cursor: pointer;
+}
+
+/* Inscription lettering, the way a name is cut into a stone. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+@utility wrap {
+  width: 100%;
+  padding-inline: var(--gutter);
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Holds white type over a scene whose light keeps changing. */
+.scrim {
+  background:
+    radial-gradient(100% 78% at 0% 100%, color-mix(in srgb, var(--color-night) 86%, transparent), color-mix(in srgb, var(--color-night) 60%, transparent) 38%, color-mix(in srgb, var(--color-night) 0%, transparent) 76%),
+    radial-gradient(40% 34% at 100% 100%, color-mix(in srgb, var(--color-night) 60%, transparent), color-mix(in srgb, var(--color-night) 0%, transparent)),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-night) 30%, transparent), color-mix(in srgb, var(--color-night) 0%, transparent) 15%);
+}
+
+/* A plot number. */
+.plot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--color-brass);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+button.plot:hover { background: var(--color-brass-soft); }
+button.plot[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+
+/* Survey marks at the corners of whatever is selected. */
+.corners {
+  position: relative;
+}
+.corners > i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--color-brass);
+  pointer-events: none;
+  z-index: 3;
+}
+.corners > i:nth-of-type(1) { top: -3px; left: -3px; }
+.corners > i:nth-of-type(2) { top: -3px; right: -3px; }
+.corners > i:nth-of-type(3) { bottom: -3px; left: -3px; }
+.corners > i:nth-of-type(4) { bottom: -3px; right: -3px; }
+
+/* SplitText masks clip at the line box, so leave room for g, p and y. */
+.ln-mask {
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  min-height: 3.1rem;
+  padding: 0.6rem 1.8rem;
+  font-weight: 500;
+  font-size: 0.97rem;
+  line-height: 1.2;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.btn-ink { background: var(--color-ink); color: #fff; }
+.btn-ink:hover { background: color-mix(in srgb, var(--color-ink) 84%, white); }
+.btn-light { background: #fff; color: var(--color-ink); }
+.btn-light:hover { background: var(--color-brass-soft); }
+.btn-line { border: 1px solid color-mix(in srgb, currentColor 45%, transparent); }
+.btn-line:hover { border-color: currentColor; }
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color 0.3s;
+}
+.link:hover { text-decoration-color: currentColor; }
+
+.field {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.5rem 0;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid #8e92aa;
+  border-radius: 0;
+  transition: border-color 0.3s;
+}
+.field:hover { border-color: var(--color-ink); }
+.field:focus { outline: 0; border-color: var(--color-ink); box-shadow: 0 1px 0 var(--color-ink); }
+.field::placeholder { color: #6f7390; }
+.field[aria-invalid="true"] { border-color: var(--color-red); box-shadow: 0 1px 0 var(--color-red); }
+select.field {
+  appearance: none;
+  padding-right: 1.6rem;
+  text-overflow: ellipsis;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23555a6e' stroke-width='1.2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") right 2px center / 11px no-repeat;
+}
+
+dialog { margin: auto; padding: 0; border: 0; max-width: none; max-height: none; color: inherit; }
+dialog::backdrop { background: color-mix(in srgb, var(--color-night) 60%, transparent); }
+dialog[open] { animation: rise 0.5s var(--ease-out-strong); }
+dialog[open]::backdrop { animation: fade 0.4s; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fade { from { opacity: 0; } }
+
+.slider {
+  --v: 50%;
+  appearance: none;
+  width: 100%;
+  height: 36px;
+  background: transparent;
+  cursor: grab;
+}
+.slider:active { cursor: grabbing; }
+.slider::-webkit-slider-runnable-track {
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-ink) var(--v), #b9bdcd var(--v));
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  background: #fff;
+  border: 1px solid var(--color-ink);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 9px var(--color-brass);
+}
+.slider::-moz-range-track { height: 1px; background: #b9bdcd; }
+.slider::-moz-range-progress { height: 1px; background: var(--color-ink); }
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--color-brass);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--color-ink);
+}
+
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+/* Into a lantern on the home page, and out on that project's page. */
+::view-transition { pointer-events: none; }
+::view-transition-old(.lantern) { animation: lantern-out 0.5s ease-in both; }
+::view-transition-new(.lantern) { animation: lantern-in 0.9s var(--ease-out-strong) both; }
+@keyframes lantern-out { to { opacity: 0; } }
+@keyframes lantern-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

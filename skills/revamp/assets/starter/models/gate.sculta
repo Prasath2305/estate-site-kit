@@ -1,0 +1,18 @@
+# The way in: a sign wall, a pergola beam and two steel leaves
+# standing open. Origin is the middle of the road. Visitors arrive from -Y.
+sign = box(21, 2.2, 15, at=(-27.2,0,7.5)) | bevel(vertical, 0.12) | @plaster
+sign_base = box(21.6, 3, 1.4, at=(-27.2,0,0.7)) | @stone
+fins = union([box(0.55, 3.2, 15.8, at=(-37.4+i*1.15,0,7.9)) for i in range(5)]) | @timber
+pier_l = box(3, 3.4, 17, at=(-15.4,0,8.5)) | bevel(vertical, 0.12) | @plaster
+pier_r = box(3.6, 3.4, 17, at=(15.6,0,8.5)) | bevel(vertical, 0.12) | @plaster
+_ring = box(37, 10, 1.7, at=(0.6,0,17.6)) | cut(box(35.6, 8.4, 4, at=(0.6,0,17.6)))
+beam = _ring | @timber_dark
+slats = union([box(0.5, 8.6, 1.2, at=(-16+i*2.05,0,17.7)) for i in range(17)]) | @timber
+planter = box(20, 4, 1.7, at=(-27,-3.4,0.85)) | cut(box(19, 3, 1.6, at=(-27,-3.4,1.5))) | @stone
+def leaf(s) = union([box(0.35, 12, 0.4, at=(s*13.4,6.6,1.0)), box(0.35, 12, 0.4, at=(s*13.4,6.6,8.4)), box(0.4, 0.4, 8, at=(s*13.4,0.8,4.6)), box(0.4, 0.4, 8, at=(s*13.4,12.4,4.6)), box(0.3, 0.3, 7.6, at=(s*13.4,6.6,4.7))])
+def bars(s) = union([box(0.16, 11.6, 0.34, at=(s*13.4,6.6,1.8+i*0.82)) for i in range(8)])
+leaf_l = leaf(-1) | @metal
+leaf_r = leaf(1) | @metal
+bars_l = bars(-1) | @metal
+bars_r = bars(1) | @metal
+wall_lamps = union([box(0.7, 0.4, 1.6, at=(-15.4,-1.9,11)), box(0.7, 0.4, 1.6, at=(15.6,-1.9,11))]) | @lamp

@@ -1,0 +1,4 @@
+# One ten-foot bay of precast compound wall, running along X.
+panels = union([box(9.3, 0.3, 1.36, at=(0,0,0.75+i*1.42)) for i in range(4)]) | bevel(sharp, 0.05) | @plaster
+post = box(0.75, 0.75, 6.4, at=(5,0,3.2)) | bevel(sharp, 0.06) | @wash
+cap = box(1.0, 1.0, 0.25, at=(5,0,6.5)) | bevel(sharp, 0.05) | @wash
